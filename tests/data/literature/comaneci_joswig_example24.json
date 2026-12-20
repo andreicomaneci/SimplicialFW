@@ -1,0 +1,41 @@
+{
+  "id": "comaneci_joswig_example24",
+  "reference": {
+    "title": "Tropical medians by transportation",
+    "authors": ["Andrei Comaneci", "Michael Joswig"],
+    "doi": "10.1007/s10107-023-01996-8",
+    "location": "Example 24, equation (11)"
+  },
+  "problem": "asymmetric_sources_only",
+  "taxa": ["A", "B", "C", "D"],
+  "pair_order": [
+    ["A", "B"],
+    ["A", "C"],
+    ["A", "D"],
+    ["B", "C"],
+    ["B", "D"],
+    ["C", "D"]
+  ],
+  "trees": [
+    "(D:10,(C:4,(B:2,A:2):2):6);",
+    "(A:10,(B:4,(C:2,D:2):2):6);"
+  ],
+  "weights": [1.0, 1.0],
+  "root_height": 10.0,
+  "expected": {
+    "unique_projectively": true,
+    "newick": "(A:10,D:10,(B:4,C:4):6);",
+    "input_vectors": [
+      [4, 8, 20, 8, 20, 20],
+      [20, 20, 20, 8, 8, 4]
+    ],
+    "distance_vector": [20, 20, 20, 8, 20, 20],
+    "objective_numerator": 28,
+    "objective_denominator": 3
+  },
+  "notes": [
+    "Newick inputs and expected median are transcribed from the paper.",
+    "Distance vectors are independently derived from the Newick trees.",
+    "The objective 28/3 is derived using the implementation's uniform-lambda distance, not quoted from the paper."
+  ]
+}

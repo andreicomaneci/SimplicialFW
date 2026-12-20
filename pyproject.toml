@@ -1,0 +1,27 @@
+[project]
+name = "simplicialfw"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Andrei Comăneci", email = "andrei.comaneci@tngtech.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "biopython>=1.89",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+simplicialfw = "simplicialfw:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "scipy-stubs>=1.18.1.1",
+]
